@@ -1,0 +1,34 @@
+---
+import { SITE } from '../config';
+import { withBase } from '../utils/url';
+
+const currentPath = Astro.url.pathname;
+
+function isActive(href: string): boolean {
+  const target = withBase(href);
+
+  if (href === '/') {
+    return currentPath === target;
+  }
+
+  return currentPath === target || currentPath.startsWith(target);
+}
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href={withBase('/')}>{SITE.title}</a>
+    <nav class="nav" aria-label="主导航">
+      {SITE.nav.map((item) => (
+        <a
+          class:list={['nav-link', { active: isActive(item.href) }]}
+          href={withBase(item.href)}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+      <a class="nav-link" href={withBase('/rss.xml')}>RSS</a>
+    </nav>
+  </div>
+</header>

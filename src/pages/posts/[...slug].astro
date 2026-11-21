@@ -1,0 +1,69 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, toISODate } from '../../utils/date';
+import { getReadingTime } from '../../utils/reading-time';
+import { withBase } from '../../utils/url';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const readingTime = getReadingTime(post.body);
+const publishedTime = toISODate(post.data.pubDate);
+const updatedTime = post.data.updatedDate
+  ? toISODate(post.data.updatedDate)
+  : undefined;
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishedTime={publishedTime}
+  updatedTime={updatedTime}
+>
+  <article class="post">
+    <header class="post-header">
+      <a class="back-link" href={withBase('/')}>← 所有文章</a>
+      <time class="post-date" datetime={publishedTime}>
+        {formatDate(post.data.pubDate)}
+      </time>
+      <h1 class="post-title">{post.data.title}</h1>
+      {post.data.description && (
+        <p class="post-deck">{post.data.description}</p>
+      )}
+      <div class="post-meta">
+        <span>{readingTime} 分钟阅读</span>
+        {post.data.tags.length > 0 && (
+          <ul class="tag-list" aria-label="文章标签">
+            {post.data.tags.map((tag) => <li>{tag}</li>)}
+          </ul>
+        )}
+      </div>
+    </header>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <footer class="post-footer">
+      <p>
+        感谢阅读。可以通过
+        <a href={withBase('/rss.xml')}>RSS</a>
+        订阅后续文章。
+      </p>
+    </footer>
+  </article>
+</BaseLayout>

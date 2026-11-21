@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../config';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title="关于" description={`关于 ${SITE.author} 与这个博客。`}>
+  <article class="about prose">
+    <p class="eyebrow">关于</p>
+    <h1>你好，我是 {SITE.author}。</h1>
+
+    <p>
+      这里是我的个人博客，用来记录技术、产品、阅读和生活里的长期思考。
+      我更喜欢写那些过一段时间仍然值得回看的内容，而不是追逐即时的信息流。
+    </p>
+
+    <p>
+      这个网站使用 <strong>Astro</strong> 和 <strong>Markdown</strong> 构建，
+      经过静态生成后托管在 <strong>GitHub Pages</strong> 上。
+      它没有数据库，也没有复杂的后端，只有文章、排版和一点必要的样式。
+    </p>
+
+    <h2>关于这个博客</h2>
+
+    <p>
+      网站的设计尽量保持克制：舒服的阅读宽度、清楚的层级、较快的加载速度，
+      并且尽量不依赖第三方脚本。你可以通过
+      <a href={withBase('/rss.xml')}>RSS</a> 订阅后续更新。
+    </p>
+
+    <h2>联系</h2>
+
+    <p>
+      如果你想交流，可以在自己的网站或社交平台上留下链接。
+      修改 <code>src/config.ts</code> 和这个页面，就能换成你的信息。
+    </p>
+  </article>
+</BaseLayout>

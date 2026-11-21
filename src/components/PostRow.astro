@@ -1,0 +1,24 @@
+---
+import type { BlogPost } from '../utils/posts';
+import { formatShortDate, toISODate } from '../utils/date';
+import { withBase } from '../utils/url';
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const href = withBase(`/posts/${post.id}/`);
+---
+
+<a class="post-row" href={href}>
+  <time class="post-row-date" datetime={toISODate(post.data.pubDate)}>
+    {formatShortDate(post.data.pubDate)}
+  </time>
+  <span class="post-row-content">
+    <span class="post-row-title">{post.data.title}</span>
+    {post.data.description && (
+      <span class="post-row-description">{post.data.description}</span>
+    )}
+  </span>
+</a>

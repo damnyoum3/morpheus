@@ -1,0 +1,16 @@
+---
+import { SITE } from '../config';
+import { withBase } from '../utils/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-copy">
+      <p>© {year} {SITE.author}</p>
+      <p>用 Astro 构建 · 托管于 GitHub Pages</p>
+    </div>
+    <a class="footer-link" href={withBase('/rss.xml')}>RSS 订阅</a>
+  </div>
+</footer>

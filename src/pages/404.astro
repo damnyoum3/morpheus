@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../utils/url';
+---
+
+<BaseLayout title="页面未找到" description="404：这里没有你要找的页面。">
+  <section class="not-found">
+    <p class="status-code">404</p>
+    <h1>这里没有你要找的页面。</h1>
+    <p>可能是链接写错了，或者这篇文章已经被移走。</p>
+    <a class="button" href={withBase('/')}>返回首页</a>
+  </section>
+</BaseLayout>
