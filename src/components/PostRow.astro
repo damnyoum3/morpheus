@@ -1,6 +1,7 @@
 ---
 import type { BlogPost } from '../utils/posts';
 import { formatShortDate, toISODate } from '../utils/date';
+import { readingLabel } from '../utils/reading-time';
 import { withBase } from '../utils/url';
 
 interface Props {
@@ -20,5 +21,6 @@ const href = withBase(`/posts/${post.id}/`);
     {post.data.description && (
       <span class="post-row-description">{post.data.description}</span>
     )}
+    <span class="post-row-reading">{readingLabel(post.body)}</span>
   </span>
 </a>
