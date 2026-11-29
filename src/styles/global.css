@@ -276,6 +276,14 @@ main {
   line-height: 1.65;
 }
 
+.post-row-reading {
+  display: block;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
 .rss-note {
   margin: 2rem 0 0;
   color: var(--faint);
